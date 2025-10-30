@@ -1,38 +1,189 @@
+/* 🌿 Genel stil */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #0b2e24; /* koyu yeşil */
+  color: #f5f5f5;
+}
+
 .App {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0 0 20px 0;
+  color: #b8ffdb;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 🎛️ Ana layout */
+.layout {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 🔍 Sol kenarda arama ve filtreler */
+.sidebar-left {
+  width: 230px;
+  flex: 0 0 230px;
+  background: rgba(12, 55, 43, 0.6);
+  border-radius: 12px;
+  padding: 18px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Arama kutusu */
+.search-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-box input {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #d9d9d9; /* açık gri */
+  color: #222;
+  font-size: 15px;
+}
+
+.search-box input::placeholder {
+  color: #555;
+}
+
+.search-box button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4ea37d;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.search-box button:hover {
+  background-color: #3b8362;
+}
+
+/* Filtre menüsü */
+.filters select {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  background-color: #d9d9d9;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Ana içerik (dizi kartları) */
+.main {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* 🎬 Dizi listesi */
+.tv-list {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 28px;
+  margin-top: 20px;
+}
+
+/* 🎞️ Dizi kartı */
+.tv-card {
+  width: 200px;
+  background: #124534;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tv-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Kare görünüm */
+.tv-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* 🔹 kare görünüm */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tv-card h3 {
+  margin: 8px 0 4px 0;
+  color: #b8ffdb;
+  font-size: 16px;
+}
+
+.tv-card p {
+  font-size: 14px;
+  color: #cceedd;
+}
+
+.tv-card button {
+  margin-top: 6px;
+  background: #4ea37d;
+  border: none;
   color: white;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.tv-card button:hover {
+  background-color: #3b8362;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Sağda Gösterime Girecekler (Watchlist) */
+.sidebar {
+  width: 300px;
+  flex: 0 0 300px;
+}
+
+.watchlist-panel {
+  background: linear-gradient(180deg, rgba(20, 68, 55, 0.95), rgba(8, 26, 21, 0.95));
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  position: sticky;
+  top: 20px;
+}
+
+/* Footer */
+footer {
+  margin-top: 30px;
+  padding: 12px;
+  background: #0c2d26;
+  color: #b8ffdb;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* 📱 Responsive */
+@media (max-width: 880px) {
+  .layout {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .sidebar-left,
+  .sidebar {
+    width: 100%;
   }
 }
